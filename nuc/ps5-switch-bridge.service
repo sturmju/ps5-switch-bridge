@@ -1,0 +1,20 @@
+[Unit]
+Description=PS5 DualSense to Nintendo Switch 2 Bluetooth Bridge
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+Type=simple
+WorkingDirectory=/usr/local/lib/ps5-switch-bridge
+ExecStart=/usr/local/lib/ps5-switch-bridge/venv/bin/python -u /usr/local/lib/ps5-switch-bridge/ps5_switch_bridge.py --switch-adapter AA:BB:CC:DD:EE:01 --ps5-adapter AA:BB:CC:DD:EE:02 --ps5-mac 11:22:33:44:55:66 --switch-mac 77:88:99:AA:BB:CC
+Restart=always
+RestartSec=3
+ProtectHome=true
+ProtectSystem=strict
+PrivateTmp=true
+NoNewPrivileges=true
+CapabilityBoundingSet=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE
+AmbientCapabilities=CAP_NET_ADMIN CAP_NET_RAW CAP_NET_BIND_SERVICE
+
+[Install]
+WantedBy=multi-user.target

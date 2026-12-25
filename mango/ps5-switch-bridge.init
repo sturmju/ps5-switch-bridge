@@ -1,0 +1,27 @@
+#!/bin/sh /etc/rc.common
+
+START=96
+STOP=10
+USE_PROCD=1
+
+start_service() {
+	procd_open_instance
+	procd_set_param command /usr/bin/python3 -u /opt/ps5-switch-bridge/ps5_switch_bridge.py \
+		--switch-adapter AA:BB:CC:DD:EE:01 \
+		--ps5-adapter AA:BB:CC:DD:EE:02 \
+		--switch-mac 77:88:99:AA:BB:CC
+	procd_set_param respawn 3600 5 0
+	procd_set_param stdout 1
+	procd_set_param stderr 1
+	procd_close_instance
+}
+
+stop_service() {
+	for h in /sys/class/bluetooth/hci*; do
+		[ -e "$h" ] || continue
+		hci=$(basename "$h")
+		if hciconfig "$hci" 2>/dev/null | grep -qi "AA:BB:CC:DD:EE:02"; then
+			timeout 3 hcitool -i "$hci" dc 11:22:33:44:55:66 >/dev/null 2>&1 || true
+		fi
+	done
+}

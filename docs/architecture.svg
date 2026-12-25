@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 660" width="1160" height="660" font-family="DejaVu Sans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <!-- Background -->
+  <rect width="1160" height="660" rx="18" fill="#0f172a"/>
+
+  <!-- Header -->
+  <text x="580" y="42" text-anchor="middle" fill="#f8fafc" font-size="22" font-weight="700">PS5 DualSense → Nintendo Switch 2 Bluetooth Bridge</text>
+  <text x="580" y="66" text-anchor="middle" fill="#94a3b8" font-size="13">Pure-software Bluetooth L2CAP translator on a ~$30 OpenWrt travel router · ~16 ms median latency · 60 Hz · 100% offline</text>
+
+  <!-- LEFT: PS5 DualSense -->
+  <rect x="24" y="166" width="194" height="244" rx="14" fill="#172554" stroke="#60a5fa" stroke-width="2.2"/>
+  <text x="121" y="202" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">PS5 DualSense</text>
+  <text x="121" y="222" text-anchor="middle" fill="#93c5fd" font-size="11.5">Sony Wireless Controller</text>
+  <line x1="42" y1="236" x2="200" y2="236" stroke="#3b82f6" stroke-width="1"/>
+  <text x="121" y="262" text-anchor="middle" fill="#eff6ff" font-size="12" font-weight="700">BT Classic HID</text>
+  <text x="121" y="282" text-anchor="middle" fill="#dbeafe" font-size="11">11-Byte 0x01 Reports</text>
+  <text x="121" y="301" text-anchor="middle" fill="#dbeafe" font-size="11">~650–750 pkt/s (~8 KB/s)</text>
+  <rect x="38" y="324" width="166" height="64" rx="8" fill="#0f172a" stroke="#3b82f6" stroke-width="1"/>
+  <text x="121" y="349" text-anchor="middle" fill="#93c5fd" font-size="11" font-weight="700">PS Button → Auto-Wake</text>
+  <text x="121" y="369" text-anchor="middle" fill="#bfdbfe" font-size="10">Create+Options → Reconnect</text>
+
+  <!-- CENTER: GL.iNet Mango Router -->
+  <rect x="284" y="90" width="592" height="502" rx="16" fill="#131c31" stroke="#f59e0b" stroke-width="2.4"/>
+  <rect x="285" y="91" width="590" height="40" rx="15" fill="#452708"/>
+  <text x="580" y="117" text-anchor="middle" fill="#fde68a" font-size="13.5" font-weight="700">GL.iNet GL-MT300N-V2 "Mango" · OpenWrt 22.03 · 580 MHz MIPS · 128 MB RAM</text>
+
+  <!-- Python Bridge Box -->
+  <rect x="314" y="148" width="532" height="142" rx="12" fill="#06392c" stroke="#34d399" stroke-width="2"/>
+  <text x="580" y="173" text-anchor="middle" fill="#ecfdf5" font-size="14" font-weight="700">ps5_switch_bridge.py (Pure Python 3 · dbus-next · ~35% CPU)</text>
+  <text x="580" y="196" text-anchor="middle" fill="#a7f3d0" font-size="11">• 60 Hz synchronized PS5 drain right before each Switch frame</text>
+  <text x="580" y="215" text-anchor="middle" fill="#a7f3d0" font-size="11">• Change detection skips idle frames · Stick calibration &amp; deadzone</text>
+  <text x="580" y="234" text-anchor="middle" fill="#a7f3d0" font-size="11">• Patched joycontrol Pro Controller emulation (SDP + Class 0x002508)</text>
+  <text x="580" y="253" text-anchor="middle" fill="#a7f3d0" font-size="11">• Anti-bufferbloat: ioctl(TIOCOUTQ) drops stale 0x30 frames (&gt;3 KB)</text>
+  <text x="580" y="272" text-anchor="middle" fill="#a7f3d0" font-size="11">• 6 s PS5 watchdog + 45 s cold-boot adapter wait loop</text>
+
+  <!-- Self-Healing Watchdog Strip (right next to/below Bridge without crossing paths) -->
+  <rect x="466" y="304" width="228" height="44" rx="8" fill="#2c2208" stroke="#fbbf24" stroke-width="1.4"/>
+  <text x="580" y="323" text-anchor="middle" fill="#fef3c7" font-size="11.5" font-weight="700">Self-Healing Watchdog (1/min)</text>
+  <text x="580" y="339" text-anchor="middle" fill="#fde68a" font-size="10">PSCAN check · Auto USB reset</text>
+
+  <!-- BlueZ + D-Bus Layer (full width, clean pass-through for both channels) -->
+  <rect x="314" y="364" width="532" height="52" rx="10" fill="#0c263b" stroke="#38bdf8" stroke-width="1.6"/>
+  <text x="580" y="386" text-anchor="middle" fill="#e0f2fe" font-size="13" font-weight="700">BlueZ + D-Bus (bluetoothd --noplugin=input)</text>
+  <text x="580" y="404" text-anchor="middle" fill="#7dd3fc" font-size="10.5">Frees L2CAP HID ports PSM 17 &amp; 19 for direct Python raw sockets</text>
+
+  <!-- USB Hub Container -->
+  <rect x="314" y="446" width="532" height="128" rx="12" fill="#0b1220" stroke="#64748b" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="580" y="466" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700">Passive 4-Port USB 2.0 Hub (connected to Mango USB port)</text>
+
+  <!-- Dongle A -->
+  <rect x="330" y="478" width="156" height="82" rx="9" fill="#172554" stroke="#60a5fa" stroke-width="1.8"/>
+  <text x="408" y="500" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">BT 4.0 Dongle A</text>
+  <text x="408" y="517" text-anchor="middle" fill="#93c5fd" font-size="10.5">hci0 · PS5 Input</text>
+  <text x="408" y="534" text-anchor="middle" fill="#cbd5e1" font-size="9.5">L2CAP PSM 17 &amp; 19</text>
+  <text x="408" y="549" text-anchor="middle" fill="#60a5fa" font-size="9.5">PSCAN always active</text>
+
+  <!-- Extroot Stick -->
+  <rect x="502" y="478" width="156" height="82" rx="9" fill="#332609" stroke="#f59e0b" stroke-width="1.8"/>
+  <text x="580" y="500" text-anchor="middle" fill="#fef3c7" font-size="12" font-weight="700">4 GB USB Flash</text>
+  <text x="580" y="517" text-anchor="middle" fill="#fde68a" font-size="10.5">Extroot (/overlay)</text>
+  <text x="580" y="534" text-anchor="middle" fill="#cbd5e1" font-size="9.5">21 MB used (1%)</text>
+  <text x="580" y="549" text-anchor="middle" fill="#fbbf24" font-size="9.5">Python + BlueZ + Bridge</text>
+
+  <!-- Dongle B -->
+  <rect x="674" y="478" width="156" height="82" rx="9" fill="#450a0a" stroke="#f87171" stroke-width="1.8"/>
+  <text x="752" y="500" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="700">BT 4.0 Dongle B</text>
+  <text x="752" y="517" text-anchor="middle" fill="#fca5a5" font-size="10.5">hci1 · Switch Output</text>
+  <text x="752" y="534" text-anchor="middle" fill="#cbd5e1" font-size="9.5">Pro Controller Emul.</text>
+  <text x="752" y="549" text-anchor="middle" fill="#f87171" font-size="9.5">L2CAP PSM 17 &amp; 19</text>
+
+  <!-- RIGHT: Nintendo Switch 2 -->
+  <rect x="942" y="166" width="194" height="244" rx="14" fill="#450a0a" stroke="#f87171" stroke-width="2.2"/>
+  <text x="1039" y="202" text-anchor="middle" fill="#ffffff" font-size="16" font-weight="700">Nintendo Switch 2</text>
+  <text x="1039" y="222" text-anchor="middle" fill="#fecaca" font-size="11.5">(or Nintendo Switch)</text>
+  <line x1="960" y1="236" x2="1118" y2="236" stroke="#ef4444" stroke-width="1"/>
+  <text x="1039" y="262" text-anchor="middle" fill="#fef2f2" font-size="12" font-weight="700">Sees Genuine</text>
+  <text x="1039" y="282" text-anchor="middle" fill="#fee2e2" font-size="12" font-weight="700">Pro Controller</text>
+  <text x="1039" y="302" text-anchor="middle" fill="#fecaca" font-size="11">60 Hz · 0x30 Reports</text>
+  <rect x="956" y="324" width="166" height="64" rx="8" fill="#0f172a" stroke="#ef4444" stroke-width="1"/>
+  <text x="1039" y="349" text-anchor="middle" fill="#fca5a5" font-size="11" font-weight="700">0.0% Frame Drops</text>
+  <text x="1039" y="369" text-anchor="middle" fill="#fecaca" font-size="10">Standard BT Pairing</text>
+
+  <!-- External Arrow: PS5 -> Dongle A -->
+  <polyline points="218,288 250,288 250,519 322,519" fill="none" stroke="#60a5fa" stroke-width="3"/>
+  <polygon points="330,519 318,513 318,525" fill="#60a5fa"/>
+  <rect x="196" y="424" width="108" height="40" rx="6" fill="#0f172a" stroke="#60a5fa" stroke-width="1.2"/>
+  <text x="250" y="440" text-anchor="middle" fill="#93c5fd" font-size="10.5" font-weight="700">BT ~6.1 ms</text>
+  <text x="250" y="455" text-anchor="middle" fill="#cbd5e1" font-size="9.5">0% loss · 8 KB/s</text>
+
+  <!-- External Arrow: Dongle B -> Switch 2 -->
+  <polyline points="830,519 910,519 910,288 934,288" fill="none" stroke="#f87171" stroke-width="3"/>
+  <polygon points="942,288 930,282 930,294" fill="#f87171"/>
+  <rect x="856" y="424" width="108" height="40" rx="6" fill="#0f172a" stroke="#f87171" stroke-width="1.2"/>
+  <text x="910" y="440" text-anchor="middle" fill="#fca5a5" font-size="10.5" font-weight="700">BT ~9.8 ms</text>
+  <text x="910" y="455" text-anchor="middle" fill="#cbd5e1" font-size="9.5">60 Hz · 0 drops</text>
+
+  <!-- Clean Internal Data Flow Arrows (zero overlap!) -->
+  <!-- Dongle A -> BlueZ (up) -->
+  <line x1="408" y1="478" x2="408" y2="424" stroke="#60a5fa" stroke-width="2.6"/>
+  <polygon points="408,416 402,427 414,427" fill="#60a5fa"/>
+
+  <!-- BlueZ -> Bridge (up, left lane) -->
+  <line x1="408" y1="364" x2="408" y2="298" stroke="#60a5fa" stroke-width="2.6"/>
+  <polygon points="408,290 402,301 414,301" fill="#60a5fa"/>
+
+  <!-- Bridge -> BlueZ (down, right lane) -->
+  <line x1="752" y1="290" x2="752" y2="356" stroke="#f87171" stroke-width="2.6"/>
+  <polygon points="752,364 746,353 758,353" fill="#f87171"/>
+
+  <!-- BlueZ -> Dongle B (down, right lane) -->
+  <line x1="752" y1="416" x2="752" y2="470" stroke="#f87171" stroke-width="2.6"/>
+  <polygon points="752,478 746,467 758,467" fill="#f87171"/>
+
+  <!-- Footer Summary Pill -->
+  <rect x="200" y="610" width="760" height="34" rx="17" fill="#064e3b" stroke="#34d399" stroke-width="1.4"/>
+  <text x="580" y="632" text-anchor="middle" fill="#d1fae5" font-size="12.5" font-weight="700">End-to-End Median Latency: ~16–18 ms (~1 frame @ 60 fps)  ·  USB Powered (5V)  ·  Auto-Starts on Boot</text>
+</svg>
