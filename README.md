@@ -4,7 +4,7 @@ A pure-software Bluetooth bridge that connects a **Sony PlayStation 5 DualSense*
 
 No microcontroller flashing, no proprietary dongle needed — just Linux, BlueZ, Python 3, and two standard Bluetooth 4.0+ USB adapters.
 
-> **Making-of:** Curious how this bridge was built from scratch in a single afternoon (from a DualSense `CFI-ZCT2W` + 8BitDo dongle bug to 16 ms latency on a 580 MHz MIPS travel router)? Read the full timestamped development & debugging log in [`entstehung.html`](entstehung.html) *(German; live via GitHub Pages once enabled: https://sturmju.github.io/ps5-switch-bridge/entstehung.html)*.
+> **Making-of:** Curious how this bridge was built from scratch in a single afternoon — triggered by the known DualSense `CFI-ZCT2W` incompatibility bug with the 8BitDo USB Wireless Adapter 2 ([r/8bitdo Aug 2026](https://www.reddit.com/r/8bitdo/comments/1vh82sy/usb_adapter_2_not_working_dualsense_to_switch_2/), [r/8bitdo Oct 2026](https://www.reddit.com/r/8bitdo/comments/1xee5bw/dualsense_not_pairing_on_switch_2_usb_adapter_2/), [r/Controller Dec 2026](https://www.reddit.com/r/Controller/comments/1yoonsm/new_dualsense_wont_pair_with_8bitdo_adapter_2/)) — all the way to 16 ms latency on a 580 MHz MIPS travel router? Read the full timestamped development & debugging log in [`entstehung.html`](entstehung.html) *(German; live via GitHub Pages once enabled: https://sturmju.github.io/ps5-switch-bridge/entstehung.html)*.
 
 ![Architecture Diagram](docs/architecture.svg)
 
