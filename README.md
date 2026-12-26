@@ -32,6 +32,10 @@ No microcontroller flashing, no proprietary dongle needed — just Linux, BlueZ,
 
 ## Recommended Hardware & Where to Buy
 
+![GL.iNet Mango standalone setup with USB hub, two Bluetooth 4.0 dongles, and USB flash drive](docs/hardware-mango.jpg)
+
+*Standalone setup: GL.iNet GL-MT300N-V2 ("Mango") powered over USB with a passive 4-port USB hub, two Bluetooth 4.0 adapters, and a USB flash drive for OpenWrt Extroot.*
+
 ### 1. Travel Router (for the portable standalone setup)
 - **GL.iNet GL-MT300N-V2 ("Mango")** (~$25–35 · 580 MHz MediaTek MT7628NN, 128 MB RAM, 16 MB Flash, OpenWrt 22.03 pre-installed, 5 V Micro-USB power, ~40 g):
   - Official GL.iNet product page: https://www.gl-inet.com/products/gl-mt300n-v2/
