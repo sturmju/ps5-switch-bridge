@@ -1,25 +1,25 @@
 # PS5 DualSense to Nintendo Switch / Switch 2 Bluetooth Bridge
 
-A pure-software Bluetooth bridge that connects a **Sony PlayStation 5 DualSense** wireless controller to a **Nintendo Switch / Switch 2** as an emulated **Switch Pro Controller** — running either on a regular Linux PC/Raspberry Pi or on a pocket-sized **$30 OpenWrt travel router** (**GL.iNet GL-MT300N-V2 "Mango"**).
+A pure-software Bluetooth bridge that connects a **Sony PlayStation 5 DualSense** wireless controller to a **Nintendo Switch / Switch 2** as an emulated **Switch Pro Controller** — running either on a pocket-sized **$30 OpenWrt travel router** (**GL.iNet GL-MT300N-V2 "Mango"**) or on any Linux PC / Raspberry Pi.
 
-No microcontroller flashing, no proprietary dongle needed — just Linux, BlueZ, Python 3, and two standard Bluetooth 4.0+ USB adapters.
+No microcontroller flashing, no proprietary adapter needed — just Linux, BlueZ, Python 3, and two standard Bluetooth 4.0+ USB dongles.
 
-> **Making-of:** Curious how this bridge was built from scratch in a single afternoon — triggered by the known DualSense `CFI-ZCT2W` incompatibility bug with the 8BitDo USB Wireless Adapter 2 ([r/8bitdo Aug 2026](https://www.reddit.com/r/8bitdo/comments/1vh82sy/usb_adapter_2_not_working_dualsense_to_switch_2/), [r/8bitdo Oct 2026](https://www.reddit.com/r/8bitdo/comments/1xee5bw/dualsense_not_pairing_on_switch_2_usb_adapter_2/), [r/Controller Dec 2026](https://www.reddit.com/r/Controller/comments/1yoonsm/new_dualsense_wont_pair_with_8bitdo_adapter_2/)) — all the way to 16 ms latency on a 580 MHz MIPS travel router? Read the short story on [LinkedIn](https://lnkd.in/p/epv3zP8R) or dive into the full timestamped development & debugging log in [`entstehung.html`](entstehung.html) *(German; live via GitHub Pages once enabled: https://sturmju.github.io/ps5-switch-bridge/entstehung.html)*.
+> **Why this exists & Making-of:** Built in a single Christmas afternoon together with an AI coding agent after hitting the known DualSense (`CFI-ZCT2W`) reconnect bug on the 8BitDo USB Wireless Adapter 2. Read the [short story on LinkedIn](https://lnkd.in/p/epv3zP8R) or browse the [full timestamped development & debugging log (German)](https://sturmju.github.io/ps5-switch-bridge/entstehung.html) with latency measurements and troubleshooting details.
 
 ![Architecture Diagram](docs/architecture.svg)
 
 ## Highlights
 
-- **Low latency (~16–18 ms median end-to-end):** ~1 frame at 60 fps (measured on the 580 MHz MIPS Mango router).
+- **Low latency (~16–18 ms median end-to-end):** ~1 frame at 60 fps, measured on a 580 MHz MIPS Mango router.
 - **60 Hz synchronized polling & zero bufferbloat:**
-  - The DualSense sends ~650–750 input reports/sec over Bluetooth. Instead of waking Python on every packet, the OpenWrt edition drains the L2CAP socket once right before each 60 Hz Switch frame, keeping only the latest input and skipping unchanged frames (~35% CPU on a single-core 580 MHz MIPS CPU).
-  - Outgoing Switch 2 L2CAP writes check kernel send-queue usage via `ioctl(TIOCOUTQ)` and drop stale periodic `0x30` reports instead of building up laggy Bluetooth bufferbloat during RF dips.
+  - The DualSense streams ~650–750 input reports/sec over Bluetooth. Instead of waking Python on every packet, the OpenWrt edition drains the L2CAP socket once right before each 60 Hz Switch frame, keeping only the latest state and skipping unchanged frames (~35% CPU on a single-core 580 MHz MIPS CPU).
+  - Outgoing Switch 2 L2CAP writes inspect the kernel send queue via `ioctl(TIOCOUTQ)` and drop stale periodic `0x30` reports instead of building up Bluetooth bufferbloat during RF dips.
 - **Seamless daily use:**
   - Press the **PS button** to wake the bridge and automatically reconnect to your Switch 2.
   - Hold **Create + Options** for 1 second to manually trigger a Switch 2 reconnect from the couch.
 - **Self-healing OpenWrt watchdog:**
-  - Auto-starts on power-on (works 100% offline — power it from any USB charger, power bank, or TV USB port).
-  - Monitors `dbus`, `bluetoothd`, bridge process, `PSCAN` state, and runs a non-intrusive `hciconfig version` health check every minute — automatically performing a targeted USB port reset (`authorized 0 -> 1`) if a Bluetooth dongle ever locks up (`tx timeout`).
+  - Auto-starts on power-on and runs 100% offline — power it from any USB charger, power bank, or Switch dock / TV USB port.
+  - Monitors `dbus`, `bluetoothd`, the bridge process, and `PSCAN` state, and runs a non-intrusive `hciconfig version` health check every minute — automatically performing a targeted USB port reset (`authorized 0 -> 1`) if a Bluetooth dongle ever locks up (`tx timeout`).
 
 ## Measured Performance (GL.iNet GL-MT300N-V2 "Mango", 580 MHz MIPS)
 
@@ -34,13 +34,18 @@ No microcontroller flashing, no proprietary dongle needed — just Linux, BlueZ,
 
 ## Recommended Hardware & Where to Buy
 
-![GL.iNet Mango standalone setup next to the Nintendo Switch 2 dock](docs/setup-switch2-christmas.jpg)
-
-*In action next to the Nintendo Switch 2 dock (powered directly from USB) with the passive 4-port hub, two Bluetooth 4.0 dongles, and the USB Extroot drive.*
-
-![GL.iNet Mango standalone setup close-up with USB hub, two Bluetooth 4.0 dongles, and USB flash drive](docs/hardware-mango.jpg)
-
-*Close-up: GL.iNet GL-MT300N-V2 ("Mango") with a passive 4-port USB hub, two Bluetooth 4.0 adapters, and a USB flash drive for OpenWrt Extroot.*
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/setup-switch2-christmas.jpg" alt="GL.iNet Mango standalone setup next to the Nintendo Switch 2 dock" width="100%"><br>
+      <em>In action next to the Nintendo Switch 2 dock (USB-powered) with a passive 4-port hub, two Bluetooth 4.0 dongles, and an Extroot USB drive.</em>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/hardware-mango.jpg" alt="Close-up of the GL.iNet Mango with USB hub, two Bluetooth 4.0 dongles, and USB flash drive" width="100%"><br>
+      <em>Close-up: GL.iNet GL-MT300N-V2 ("Mango"), passive 4-port USB hub, two Bluetooth 4.0 adapters, and a USB flash drive for OpenWrt Extroot.</em>
+    </td>
+  </tr>
+</table>
 
 ### 1. Travel Router (for the portable standalone setup)
 - **GL.iNet GL-MT300N-V2 ("Mango")** (~$25–35 · 580 MHz MediaTek MT7628NN, 128 MB RAM, 16 MB Flash, OpenWrt 22.03 pre-installed, 5 V Micro-USB power, ~40 g):
@@ -69,6 +74,12 @@ While theoretically possible on a single high-end adapter, two separate USB dong
 1. **No role/port collision:** Emulating a Switch Pro Controller requires advertising as a gamepad (`0x002508` + Switch HID SDP) and listening on L2CAP PSM 17/19 during pairing — the exact same PSM 17/19 ports the DualSense connects to. Separating adapters avoids multiplexing both roles on one radio.
 2. **Lower latency & zero jitter:** The DualSense streams ~700 packets/sec while the Switch 2 expects steady 60 Hz frames. Giving each link its own radio and HCI ACL buffer eliminates radio time-slicing contention.
 3. **Independent recovery:** If the PS5 dongle locks up, the watchdog can USB-reset it independently without disturbing the Switch 2 link.
+
+### Can I Connect Multiple Controllers (Multiplayer)?
+
+Yes! The Nintendo Switch identifies each Pro Controller by its own Bluetooth MAC address, so you need **one Switch-side Bluetooth dongle per emulated controller**. On the PS5 side, a single quality adapter (e.g., ASUS USB-BT400/BT500) can easily handle 2–4 controllers in 11-byte mode (~8 KB/s each) — or even simpler, give each controller its own dedicated adapter pair and run multiple instances of the bridge in parallel with zero code changes.
+- **Mango router:** Up to ~2 controllers (single-core 580 MHz CPU uses ~35% per controller; use a powered USB hub for 3–4 dongles).
+- **Linux PC / Raspberry Pi:** Easily handles 2–4 controllers simultaneously.
 
 ## Button Mapping (Default: Nintendo Layout)
 
@@ -130,16 +141,13 @@ While theoretically possible on a single high-end adapter, two separate USB dong
 - **BlueZ 5.72+ Device Class Reset:** Modern BlueZ resets the Bluetooth device class back to Computer after enabling `Discoverable`. Both versions explicitly re-apply `0x002508` (Gamepad) after making the adapter discoverable.
 - **2.4 GHz Interference:** Avoid plugging a scanning Wi-Fi USB dongle directly next to the Bluetooth adapters in the same USB hub — background Wi-Fi scans can spike Bluetooth latency from ~10 ms to >1,000 ms.
 - **DualSense `0x01` Byte 7 Counter:** Bits 2–7 of payload byte 7 are a 6-bit rolling packet counter (only bit 0 = PS, bit 1 = Touchpad Click). Never map bit 2 (`0x04`) to Capture!
-
 - **Security Note (Pairing Mode):** Both bridge scripts register a `NoInputNoOutput` BlueZ auto-accept agent and keep the PS5 adapter pairable for convenience. Intended for trusted home/private environments; if using on a shared Linux PC, note that the default agent applies system-wide while the bridge is running.
 
-## Making-of
+## Making-of & Background
 
-- **LinkedIn post (background & story):** https://lnkd.in/p/epv3zP8R
-- **Full timestamped development log (German):** [`entstehung.html`](entstehung.html) — including Bluetooth ping & bandwidth measurement charts (`docs/making-of/`), the 2.4 GHz interference discovery, the 191 KB bufferbloat fix, the 11-byte vs. 79-byte rumble experiment, and the MIPS CPU optimization on the GL.iNet Mango.
-
-Once GitHub Pages is enabled for this repository (`main` branch, `/` root), the making-of page is directly viewable at:
-- https://sturmju.github.io/ps5-switch-bridge/entstehung.html
+- **Background story (LinkedIn):** https://lnkd.in/p/epv3zP8R
+- **Full timestamped development & debugging log (German, live):** https://sturmju.github.io/ps5-switch-bridge/entstehung.html — includes Bluetooth ping & bandwidth measurement charts (`docs/making-of/`), the 2.4 GHz interference discovery, the 191 KB bufferbloat fix, the 11-byte vs. 79-byte rumble experiment, and the MIPS CPU optimization on the GL.iNet Mango.
+- **Triggering 8BitDo Adapter 2 / DualSense `CFI-ZCT2W` bug reports:** [r/8bitdo Aug 2026](https://www.reddit.com/r/8bitdo/comments/1vh82sy/usb_adapter_2_not_working_dualsense_to_switch_2/), [r/8bitdo Oct 2026](https://www.reddit.com/r/8bitdo/comments/1xee5bw/dualsense_not_pairing_on_switch_2_usb_adapter_2/), [r/Controller Dec 2026](https://www.reddit.com/r/Controller/comments/1yoonsm/new_dualsense_wont_pair_with_8bitdo_adapter_2/).
 
 ## License & Credits
 
