@@ -4,6 +4,8 @@ A pure-software Bluetooth bridge that connects a **Sony PlayStation 5 DualSense*
 
 No microcontroller flashing, no proprietary dongle needed — just Linux, BlueZ, Python 3, and two standard Bluetooth 4.0+ USB adapters.
 
+> **Making-of:** Curious how this bridge was built from scratch in a single afternoon (from a DualSense `CFI-ZCT2W` + 8BitDo dongle bug to 16 ms latency on a 580 MHz MIPS travel router)? Read the full timestamped development & debugging log in [`entstehung.html`](entstehung.html) *(German; live via GitHub Pages once enabled: https://sturmju.github.io/ps5-switch-bridge/entstehung.html)*.
+
 ![Architecture Diagram](docs/architecture.svg)
 
 ## Highlights
@@ -126,6 +128,13 @@ While theoretically possible on a single high-end adapter, two separate USB dong
 - **DualSense `0x01` Byte 7 Counter:** Bits 2–7 of payload byte 7 are a 6-bit rolling packet counter (only bit 0 = PS, bit 1 = Touchpad Click). Never map bit 2 (`0x04`) to Capture!
 
 - **Security Note (Pairing Mode):** Both bridge scripts register a `NoInputNoOutput` BlueZ auto-accept agent and keep the PS5 adapter pairable for convenience. Intended for trusted home/private environments; if using on a shared Linux PC, note that the default agent applies system-wide while the bridge is running.
+
+## Making-of
+
+[`entstehung.html`](entstehung.html) documents the entire iterative creation and debugging session (in German) — including real timestamps, Bluetooth ping & bandwidth measurement charts (`docs/making-of/`), the 2.4 GHz interference discovery, the 191 KB bufferbloat fix, the 11-byte vs. 79-byte rumble experiment, and the MIPS CPU optimization on the GL.iNet Mango.
+
+Once GitHub Pages is enabled for this repository (`main` branch, `/` root), it is directly viewable at:
+- https://sturmju.github.io/ps5-switch-bridge/entstehung.html
 
 ## License & Credits
 
