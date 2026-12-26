@@ -4,7 +4,7 @@ A pure-software Bluetooth bridge that connects a **Sony PlayStation 5 DualSense*
 
 No microcontroller flashing, no proprietary dongle needed — just Linux, BlueZ, Python 3, and two standard Bluetooth 4.0+ USB adapters.
 
-> **Making-of:** Curious how this bridge was built from scratch in a single afternoon — triggered by the known DualSense `CFI-ZCT2W` incompatibility bug with the 8BitDo USB Wireless Adapter 2 ([r/8bitdo Aug 2026](https://www.reddit.com/r/8bitdo/comments/1vh82sy/usb_adapter_2_not_working_dualsense_to_switch_2/), [r/8bitdo Oct 2026](https://www.reddit.com/r/8bitdo/comments/1xee5bw/dualsense_not_pairing_on_switch_2_usb_adapter_2/), [r/Controller Dec 2026](https://www.reddit.com/r/Controller/comments/1yoonsm/new_dualsense_wont_pair_with_8bitdo_adapter_2/)) — all the way to 16 ms latency on a 580 MHz MIPS travel router? Read the full timestamped development & debugging log in [`entstehung.html`](entstehung.html) *(German; live via GitHub Pages once enabled: https://sturmju.github.io/ps5-switch-bridge/entstehung.html)*.
+> **Making-of:** Curious how this bridge was built from scratch in a single afternoon — triggered by the known DualSense `CFI-ZCT2W` incompatibility bug with the 8BitDo USB Wireless Adapter 2 ([r/8bitdo Aug 2026](https://www.reddit.com/r/8bitdo/comments/1vh82sy/usb_adapter_2_not_working_dualsense_to_switch_2/), [r/8bitdo Oct 2026](https://www.reddit.com/r/8bitdo/comments/1xee5bw/dualsense_not_pairing_on_switch_2_usb_adapter_2/), [r/Controller Dec 2026](https://www.reddit.com/r/Controller/comments/1yoonsm/new_dualsense_wont_pair_with_8bitdo_adapter_2/)) — all the way to 16 ms latency on a 580 MHz MIPS travel router? Read the short story on [LinkedIn](https://lnkd.in/p/epv3zP8R) or dive into the full timestamped development & debugging log in [`entstehung.html`](entstehung.html) *(German; live via GitHub Pages once enabled: https://sturmju.github.io/ps5-switch-bridge/entstehung.html)*.
 
 ![Architecture Diagram](docs/architecture.svg)
 
@@ -34,9 +34,13 @@ No microcontroller flashing, no proprietary dongle needed — just Linux, BlueZ,
 
 ## Recommended Hardware & Where to Buy
 
-![GL.iNet Mango standalone setup with USB hub, two Bluetooth 4.0 dongles, and USB flash drive](docs/hardware-mango.jpg)
+![GL.iNet Mango standalone setup next to the Nintendo Switch 2 dock](docs/setup-switch2-christmas.jpg)
 
-*Standalone setup: GL.iNet GL-MT300N-V2 ("Mango") powered over USB with a passive 4-port USB hub, two Bluetooth 4.0 adapters, and a USB flash drive for OpenWrt Extroot.*
+*In action next to the Nintendo Switch 2 dock (powered directly from USB) with the passive 4-port hub, two Bluetooth 4.0 dongles, and the USB Extroot drive.*
+
+![GL.iNet Mango standalone setup close-up with USB hub, two Bluetooth 4.0 dongles, and USB flash drive](docs/hardware-mango.jpg)
+
+*Close-up: GL.iNet GL-MT300N-V2 ("Mango") with a passive 4-port USB hub, two Bluetooth 4.0 adapters, and a USB flash drive for OpenWrt Extroot.*
 
 ### 1. Travel Router (for the portable standalone setup)
 - **GL.iNet GL-MT300N-V2 ("Mango")** (~$25–35 · 580 MHz MediaTek MT7628NN, 128 MB RAM, 16 MB Flash, OpenWrt 22.03 pre-installed, 5 V Micro-USB power, ~40 g):
@@ -131,9 +135,10 @@ While theoretically possible on a single high-end adapter, two separate USB dong
 
 ## Making-of
 
-[`entstehung.html`](entstehung.html) documents the entire iterative creation and debugging session (in German) — including real timestamps, Bluetooth ping & bandwidth measurement charts (`docs/making-of/`), the 2.4 GHz interference discovery, the 191 KB bufferbloat fix, the 11-byte vs. 79-byte rumble experiment, and the MIPS CPU optimization on the GL.iNet Mango.
+- **LinkedIn post (background & story):** https://lnkd.in/p/epv3zP8R
+- **Full timestamped development log (German):** [`entstehung.html`](entstehung.html) — including Bluetooth ping & bandwidth measurement charts (`docs/making-of/`), the 2.4 GHz interference discovery, the 191 KB bufferbloat fix, the 11-byte vs. 79-byte rumble experiment, and the MIPS CPU optimization on the GL.iNet Mango.
 
-Once GitHub Pages is enabled for this repository (`main` branch, `/` root), it is directly viewable at:
+Once GitHub Pages is enabled for this repository (`main` branch, `/` root), the making-of page is directly viewable at:
 - https://sturmju.github.io/ps5-switch-bridge/entstehung.html
 
 ## License & Credits
